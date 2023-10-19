@@ -3,9 +3,24 @@
 #include <time.h>
 #include <string.h>
 
+
 int main() {
-    // Seed the random number generator with the current time
-    srand(time(NULL));
+    int choice;
+
+    while (1) {
+        printf("Welcome to the Start Game Screen\n");
+        printf("------------------------------\n");
+        printf("1. Start\n");
+        printf("2. Exit\n");
+        printf("3. Development\n");
+
+        printf("Please select an option (1-3 or 0 to exit): ");
+        scanf("%d", &choice);
+
+        switch (choice) {
+            case 1:
+                printf("Starting the game...\n");
+                 srand(time(NULL));
 
     // Define the choices as strings
     char *choices[] = {"rock", "paper", "scissors"};
@@ -52,6 +67,21 @@ int main() {
         printf("Computer wins!\n");
     } else {
         printf("You win!\n");
+    }
+
+
+                break;
+            case 2:
+                printf("Exiting the game. Goodbye!\n");
+
+                exit(0);
+            case 3:
+                printf("Development Screen\n");
+                printf("Made by Aadit 41\n");
+                break;
+            default:
+                printf("Invalid choice. Please select a valid option (1-3 or 0 to exit).\n");
+        }
     }
 
     return 0;
